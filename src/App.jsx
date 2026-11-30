@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import Background from "./components/Background";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
+import About from "./components/About";
 import Skills from "./components/Skills";
 import Portfolio from "./components/Portfolio";
 import Experience from "./components/Experience";
@@ -15,9 +16,14 @@ function App() {
   const { theme, toggleTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const [typedText, setTypedText] = useState("");
+  const fullText = "Informatics Graduate | Web & Mobile Developer";
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const [typedText, setTypedText] = useState(
+    prefersReducedMotion ? fullText : "",
+  );
   const [scrollProgress, setScrollProgress] = useState(0);
-  const fullText = "Informatics Student | Web Developer | Digital Creative";
 
   const [notification, setNotification] = useState({
     isVisible: false,
@@ -29,6 +35,7 @@ function App() {
     name: "",
     email: "",
     message: "",
+    _gotcha: "", // honeypot: real users never fill this in
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -52,7 +59,7 @@ function App() {
       });
 
       if (response.ok) {
-        setFormData({ name: "", email: "", message: "" });
+        setFormData({ name: "", email: "", message: "", _gotcha: "" });
         setNotification({
           isVisible: true,
           message: "Message sent successfully. I'll get back to you soon.",
@@ -78,19 +85,28 @@ function App() {
 
   const sectionRefs = {
     home: useRef(null),
+    about: useRef(null),
     skills: useRef(null),
     portfolio: useRef(null),
     experience: useRef(null),
     contact: useRef(null),
   };
 
+  // While a nav click is smooth-scrolling, don't let the scroll spy flip the
+  // active item through every section we pass (keeps the nav pill from hopping).
+  const navLockRef = useRef(null);
+
   const scrollToSection = (sectionId) => {
     const section = document.getElementById(sectionId);
     if (section) {
       setIsMenuOpen(false);
       setTimeout(() => {
-        section.scrollIntoView({ behavior: "smooth" });
         setActiveSection(sectionId);
+        clearTimeout(navLockRef.current);
+        navLockRef.current = setTimeout(() => {
+          navLockRef.current = null;
+        }, 1000);
+        section.scrollIntoView({ behavior: "smooth" });
       }, 100);
     }
   };
@@ -100,11 +116,20 @@ function App() {
 
     const totalScroll =
       document.documentElement.scrollHeight - window.innerHeight;
-    const progress = Math.min(
-      100,
-      Math.max(0, (window.scrollY / totalScroll) * 100),
-    );
+    const progress =
+      totalScroll > 0
+        ? Math.min(100, Math.max(0, (window.scrollY / totalScroll) * 100))
+        : 0;
     setScrollProgress(progress);
+
+    if (navLockRef.current) {
+      // extend the lock until scrolling has actually settled
+      clearTimeout(navLockRef.current);
+      navLockRef.current = setTimeout(() => {
+        navLockRef.current = null;
+      }, 150);
+      return;
+    }
 
     Object.entries(sectionRefs).forEach(([sectionId, ref]) => {
       if (ref.current) {
@@ -132,7 +157,7 @@ function App() {
 
   // Typing effect for the terminal hero
   useEffect(() => {
-    if (typedText.length < fullText.length) {
+    if (!prefersReducedMotion && typedText.length < fullText.length) {
       const timeout = setTimeout(() => {
         setTypedText(fullText.slice(0, typedText.length + 1));
       }, 60);
@@ -160,6 +185,7 @@ function App() {
         typedText={typedText}
         scrollToSection={scrollToSection}
       />
+      <About sectionRef={sectionRefs.about} />
       <Skills sectionRef={sectionRefs.skills} />
       <Portfolio sectionRef={sectionRefs.portfolio} />
       <Experience sectionRef={sectionRefs.experience} />

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Github, Linkedin } from "lucide-react";
+import { Mail, MapPin, Github, Linkedin } from "lucide-react";
 
 function Contact({
   sectionRef,
@@ -18,7 +18,7 @@ function Contact({
           className="mb-14"
         >
           <p className="font-mono text-sm text-[var(--accent)] mb-2">
-            05 — contact
+            06 — contact
           </p>
           <h2 className="font-display text-3xl md:text-4xl font-semibold">
             Get In Touch
@@ -28,12 +28,17 @@ function Contact({
         <div className="grid md:grid-cols-2 gap-12">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="block font-mono text-xs text-[var(--ink-dim)] mb-2">
+              <label
+                htmlFor="contact-name"
+                className="block font-mono text-xs text-[var(--ink-dim)] mb-2"
+              >
                 name
               </label>
               <input
+                id="contact-name"
                 type="text"
                 name="name"
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Full name"
@@ -43,12 +48,17 @@ function Contact({
               />
             </div>
             <div>
-              <label className="block font-mono text-xs text-[var(--ink-dim)] mb-2">
+              <label
+                htmlFor="contact-email"
+                className="block font-mono text-xs text-[var(--ink-dim)] mb-2"
+              >
                 email
               </label>
               <input
+                id="contact-email"
                 type="email"
                 name="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="you@example.com"
@@ -58,10 +68,14 @@ function Contact({
               />
             </div>
             <div>
-              <label className="block font-mono text-xs text-[var(--ink-dim)] mb-2">
+              <label
+                htmlFor="contact-message"
+                className="block font-mono text-xs text-[var(--ink-dim)] mb-2"
+              >
                 message
               </label>
               <textarea
+                id="contact-message"
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
@@ -72,6 +86,17 @@ function Contact({
                 disabled={isSubmitting}
               />
             </div>
+            {/* honeypot field for spam bots (hidden from people) */}
+            <input
+              type="text"
+              name="_gotcha"
+              value={formData._gotcha}
+              onChange={handleChange}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <button
               type="submit"
               className="glass-accent justify-center px-6 py-3 font-medium rounded-full disabled:opacity-50"
@@ -90,13 +115,6 @@ function Contact({
               </div>
             </div>
             <div className="flex items-center gap-4 glass relative p-5 rounded-3xl">
-              <Phone className="w-5 h-5 text-[var(--accent)]" />
-              <div>
-                <p className="font-mono text-xs text-[var(--ink-dim)]">phone</p>
-                <p className="text-sm">+62</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-4 glass relative p-5 rounded-3xl">
               <MapPin className="w-5 h-5 text-[var(--accent)]" />
               <div>
                 <p className="font-mono text-xs text-[var(--ink-dim)]">
@@ -108,12 +126,18 @@ function Contact({
             <div className="flex gap-3 glass relative p-5 rounded-3xl">
               <a
                 href="https://github.com/aryadamargalih/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
                 className="glass-sm glass-hover relative w-10 h-10 flex items-center justify-center rounded-full hover:text-[var(--accent)]"
               >
                 <Github className="w-5 h-5" />
               </a>
               <a
                 href="https://www.linkedin.com/in/arya-damar-191229300/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
                 className="glass-sm glass-hover relative w-10 h-10 flex items-center justify-center rounded-full hover:text-[var(--accent)]"
               >
                 <Linkedin className="w-5 h-5" />
@@ -122,6 +146,7 @@ function Contact({
                 href="https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=damararya344@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Send email"
                 className="glass-sm glass-hover relative w-10 h-10 flex items-center justify-center rounded-full hover:text-[var(--accent)]"
               >
                 <Mail className="w-5 h-5" />

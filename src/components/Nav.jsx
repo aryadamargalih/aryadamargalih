@@ -2,9 +2,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
-const NAV_ITEMS = ["home", "skills", "portfolio", "experience", "contact"];
+const PILL_SPRING = { type: "spring", stiffness: 380, damping: 32 };
+const NAV_ITEMS = ["home", "about", "skills", "portfolio", "experience", "contact"];
 
-function Nav({ activeSection, isMenuOpen, setIsMenuOpen, scrollToSection, scrollProgress, theme, toggleTheme }) {
+function Nav({
+  activeSection,
+  isMenuOpen,
+  setIsMenuOpen,
+  scrollToSection,
+  scrollProgress,
+  theme,
+  toggleTheme,
+}) {
   return (
     <nav className="fixed inset-x-0 top-3 z-40 px-4">
       <div
@@ -28,13 +37,20 @@ function Nav({ activeSection, isMenuOpen, setIsMenuOpen, scrollToSection, scroll
                     scrollToSection(item);
                   }}
                   href={`#${item}`}
-                  className={`cursor-pointer px-4 py-1.5 rounded-full transition-all duration-200 ${
+                  className={`relative cursor-pointer px-4 py-1.5 rounded-full transition-colors duration-200 ${
                     activeSection === item
-                      ? "text-[var(--accent)] bg-[rgb(var(--tint)/0.10)] shadow-[inset_0_1px_0_var(--glass-hl)]"
-                      : "text-[var(--ink-dim)] hover:text-[var(--ink)] hover:bg-[rgb(var(--tint)/0.05)]"
+                      ? "text-[var(--accent)]"
+                      : "text-[var(--ink-dim)] hover:text-[var(--ink)]"
                   }`}
                 >
-                  {item}
+                  {activeSection === item && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      transition={PILL_SPRING}
+                      className="absolute inset-0 rounded-full bg-[rgb(var(--tint)/0.10)] shadow-[inset_0_1px_0_var(--glass-hl)]"
+                    />
+                  )}
+                  <span className="relative z-10">{item}</span>
                 </a>
               ))}
             </div>
@@ -66,13 +82,20 @@ function Nav({ activeSection, isMenuOpen, setIsMenuOpen, scrollToSection, scroll
                     key={item}
                     onClick={() => scrollToSection(item)}
                     href={`#${item}`}
-                    className={`block py-2 px-4 rounded-full cursor-pointer transition-colors ${
+                    className={`relative block py-2 px-4 rounded-full cursor-pointer transition-colors ${
                       activeSection === item
-                        ? "text-[var(--accent)] bg-[rgb(var(--tint)/0.10)]"
+                        ? "text-[var(--accent)]"
                         : "text-[var(--ink-dim)]"
                     }`}
                   >
-                    {item}
+                    {activeSection === item && (
+                      <motion.span
+                        layoutId="nav-pill-mobile"
+                        transition={PILL_SPRING}
+                        className="absolute inset-0 rounded-full bg-[rgb(var(--tint)/0.10)]"
+                      />
+                    )}
+                    <span className="relative z-10">{item}</span>
                   </a>
                 ))}
               </div>

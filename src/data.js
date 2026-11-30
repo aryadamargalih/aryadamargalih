@@ -1,4 +1,4 @@
-import { Layers, Book, Code, Award } from "lucide-react";
+import { Layers, Rocket, Briefcase, GraduationCap } from "lucide-react";
 import { FaReact } from "react-icons/fa";
 import {
   SiPhp,
@@ -10,13 +10,17 @@ import {
   SiCss,
   SiBootstrap,
   SiFlutter,
+  SiNodedotjs,
+  SiMysql,
+  SiMongodb,
+  SiGit,
 } from "react-icons/si";
 
 export const stats = [
-  { icon: Layers, value: "7+", label: "Personal Projects" },
-  { icon: Book, value: "100+", label: "Study Hours" },
-  { icon: Code, value: "2+", label: "Languages Learned" },
-  { icon: Award, value: "3+", label: "Course Certificates" },
+  { icon: Layers, value: "6", label: "Projects Built" },
+  { icon: Rocket, value: "2", label: "Live Products" },
+  { icon: Briefcase, value: "4", label: "Internship (months)" },
+  { icon: GraduationCap, value: "3.83", label: "GPA (of 4.00)" },
 ];
 
 export const skills = [
@@ -90,45 +94,45 @@ export const skills = [
     icon: SiFlutter,
     accent: "#02569B",
   },
+  {
+    name: "Node.js",
+    description: "REST APIs and server-side JavaScript.",
+    category: "backend",
+    icon: SiNodedotjs,
+    accent: "#5FA04E",
+  },
+  {
+    name: "MySQL",
+    description: "Relational schema design and queries.",
+    category: "database",
+    icon: SiMysql,
+    accent: "#4479A1",
+  },
+  {
+    name: "MongoDB",
+    description: "Document databases for flexible data models.",
+    category: "database",
+    icon: SiMongodb,
+    accent: "#47A248",
+  },
+  {
+    name: "Git",
+    description: "Version control and collaborative workflows.",
+    category: "tools",
+    icon: SiGit,
+    accent: "#F05032",
+  },
 ];
 
+// status: "live" shows a Visit link; "completed" is a finished project (no Visit link).
+// Use github: "#" (or leave it out) until a public repo exists — the Code button is hidden then.
 export const projects = [
-  {
-    title: "Bakatku",
-    description:
-      "Talent discovery platform helping users explore their natural abilities through interactive assessments.",
-    tech: ["React", "Node.js", "MongoDB", "TailwindCSS"],
-    image: "./project1.png",
-    link: "#",
-    github: "#",
-    status: "archived",
-  },
-  {
-    title: "SmartVillage",
-    description:
-      "Village profile site providing official information, public services, and digital transparency for Desa Sokop.",
-    tech: ["Laravel", "TailwindCSS", "MySQL"],
-    image: "./Screenshot 2026-02-01 142445.png",
-    link: "https://desasokop.com/",
-    github: "#",
-    status: "archived",
-  },
-  {
-    title: "SmartMomss",
-    description:
-      "Maternal health platform promoting the SmartMomss app, with an integrated admin dashboard.",
-    tech: ["Laravel", "TailwindCSS", "MySQL"],
-    image: "./Screenshot 2026-02-01 142556.png",
-    link: "https://smartmomss.com/",
-    github: "#",
-    status: "archived",
-  },
   {
     title: "SmartMomss V2",
     description:
       "Second iteration of the SmartMomss maternal health platform, rebuilt with an AI-powered layer that analyzes user health data to surface personalized insights.",
     tech: ["React", "Laravel", "MySQL"],
-    image: "./Screenshot 2026-09-05 003136.png",
+    image: "./smartmomss-v2.webp",
     link: "https://smartmoms.id/",
     github: "#",
     status: "live",
@@ -136,30 +140,64 @@ export const projects = [
   {
     title: "SmartMoms Mobile",
     description:
-      "Flutter mobile companion for the SmartMoms platform, helping monitor postpartum (nifas) mother health on the go.",
+      "Flutter companion app for postpartum (nifas) mothers: vitals and sleep tracking, daily mood check-ins, an AI health chat with risk analysis, health education, and EPDS-based questionnaires.",
     tech: ["Flutter"],
     images: [
-      "./smartmoms-app-01.png",
-      "./smartmoms-app-02.png",
-      "./smartmoms-app-03.png",
-      "./smartmoms-app-04.png",
-      "./smartmoms-app-05.png",
-      "./smartmoms-app-06.png",
-      "./smartmoms-app-07.png",
-      "./smartmoms-app-08.png",
-      "./smartmoms-app-09.png",
-      "./smartmoms-app-10.png",
-      "./smartmoms-app-11.png",
-      "./smartmoms-app-12.png",
-      "./smartmoms-app-13.png",
-      "./smartmoms-app-14.png",
-      "./smartmoms-app-15.png",
-      "./smartmoms-app-16.png",
-      "./smartmoms-app-17.png",
+      "./smartmoms-app-01.webp",
+      "./smartmoms-app-05.webp",
+      "./smartmoms-app-07.webp",
+      "./smartmoms-app-08.webp",
+      "./smartmoms-app-10.webp",
+      "./smartmoms-app-12.webp",
+      "./smartmoms-app-13.webp",
+      "./smartmoms-app-17.webp",
+      "./smartmoms-app-18.webp",
     ],
     link: "#",
     github: "#",
     status: "live",
+  },
+  {
+    // TODO: confirm tech stack and describe what the app does / your role.
+    title: "ParentTrack",
+    description:
+      "Mobile app built around the idea of “Membangun langkah, membangun tanggung jawab” — building steps, building responsibility.",
+    tech: ["Android"],
+    image: "./parenttrack.webp",
+    imageFit: "contain",
+    link: "#",
+    github: "#",
+    status: "completed",
+  },
+  {
+    title: "SmartVillage",
+    description:
+      "Village profile site providing official information, public services, and digital transparency for Desa Sokop.",
+    tech: ["Laravel", "TailwindCSS", "MySQL"],
+    image: "./smartvillage.webp",
+    link: "https://desasokop.com/",
+    github: "#",
+    status: "completed",
+  },
+  {
+    title: "SmartMomss",
+    description:
+      "Maternal health platform promoting the SmartMomss app, with an integrated admin dashboard.",
+    tech: ["Laravel", "TailwindCSS", "MySQL"],
+    image: "./smartmomss.webp",
+    link: "https://smartmomss.com/",
+    github: "#",
+    status: "completed",
+  },
+  {
+    title: "Bakatku",
+    description:
+      "Talent discovery platform helping users explore their natural abilities through interactive assessments.",
+    tech: ["React", "Node.js", "MongoDB", "TailwindCSS"],
+    image: "./bakatku.webp",
+    link: "#",
+    github: "#",
+    status: "completed",
   },
 ];
 
@@ -169,7 +207,7 @@ export const experiences = [
     company: "Kejaksaan Tinggi Riau (Riau High Prosecutor's Office)",
     duration: "Sep 2025 – Dec 2025",
     description:
-      "Assisted the IT division with hands-on work in servers, networking, and web infrastructure — real-world exposure beyond coursework.",
+      "Helped manage and maintain the division's servers, worked across networking and web infrastructure, and wrote documentation for its systems and activities.",
   },
   {
     role: "Cleaning Staff",
@@ -179,3 +217,30 @@ export const experiences = [
       "Kept the work area clean and organized while collaborating closely with the team. Built strong discipline, responsibility, and consistency in a fast-paced environment.",
   },
 ];
+
+export const education = [
+  {
+    degree: "S1 Informatics Engineering (Teknik Informatika)",
+    school: "Universitas Abdurrab",
+    duration: "2022 – 2026",
+    detail: "GPA 3.83 / 4.00",
+  },
+  {
+    degree: "Software Engineering (Rekayasa Perangkat Lunak)",
+    school: "Vocational High School (SMK)",
+    duration: "2019 – 2022",
+    detail: "",
+  },
+];
+
+// Back side of the flip card in the About section.
+// Rows are shown only when `value` is filled in; add, edit, or remove rows freely.
+export const profileCard = {
+  facts: [
+    { label: "Age", value: "22 years old" },
+    { label: "Based in", value: "Medan, Indonesia" },
+    { label: "Education", value: "S1 Informatics, Univ. Abdurrab" },
+    { label: "Focus", value: "Web & Android apps" },
+    { label: "Status", value: "Open to full-time roles" },
+  ],
+};

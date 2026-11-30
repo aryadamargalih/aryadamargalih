@@ -9,8 +9,7 @@ function CustomCursor() {
     const hasFinePointer = window.matchMedia(
       "(hover: hover) and (pointer: fine)",
     ).matches;
-    const hasTouch =
-      "ontouchstart" in window || navigator.maxTouchPoints > 0;
+    const hasTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
     setEnabled(hasFinePointer && !hasTouch);
   }, []);
 
@@ -34,9 +33,7 @@ function CustomCursor() {
     };
 
     const over = (e) => {
-      const isHover = !!e.target.closest(
-        "a, button, [data-cursor-hover]",
-      );
+      const isHover = !!e.target.closest("a, button, [data-cursor-hover]");
       if (isHover !== hoverRef.current) {
         hoverRef.current = isHover;
         applySize();

@@ -13,7 +13,7 @@ function Experience({ sectionRef }) {
           className="mb-14"
         >
           <p className="font-mono text-sm text-[var(--accent)] mb-2">
-            04 — experience
+            05 — experience
           </p>
           <h2 className="font-display text-3xl md:text-4xl font-semibold">
             Work Experience

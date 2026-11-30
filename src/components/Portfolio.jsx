@@ -12,7 +12,7 @@ import { projects } from "../data";
 const STATUS_STYLES = {
   live: "border-[var(--accent)]/50 bg-[var(--accent)]/15 text-[var(--accent)]",
   "in progress": "border-[rgb(var(--tint)/0.15)] bg-[rgb(var(--tint)/0.05)] text-[var(--ink-dim)]",
-  archived: "border-[#ef4444]/40 text-[#ef4444]/80",
+  completed: "border-[rgb(var(--tint)/0.15)] bg-[rgb(var(--tint)/0.05)] text-[var(--ink-dim)]",
 };
 
 function ProjectGallery({ images, title }) {
@@ -38,6 +38,8 @@ function ProjectGallery({ images, title }) {
             key={i}
             src={src}
             alt={`${title} screenshot ${i + 1}`}
+            loading="lazy"
+            decoding="async"
             className="relative shrink-0 snap-center max-h-[85%] w-auto rounded-2xl border border-[rgb(var(--tint)/0.20)] shadow-2xl"
           />
         ))}
@@ -79,7 +81,7 @@ function Portfolio({ sectionRef }) {
           className="mb-14"
         >
           <p className="font-mono text-sm text-[var(--accent)] mb-2">
-            03 — projects
+            04 — projects
           </p>
           <h2 className="font-display text-3xl md:text-4xl font-semibold">
             Featured Work
@@ -89,6 +91,8 @@ function Portfolio({ sectionRef }) {
         <div className="space-y-6">
           {projects.map((project, index) => {
             const hasLink = project.link && project.link !== "#";
+            const hasCode = project.github && project.github !== "#";
+            const showVisit = project.status === "live" && hasLink;
             return (
             <div
               key={index}
@@ -129,15 +133,21 @@ function Portfolio({ sectionRef }) {
                     ))}
                   </div>
                   <div className="flex gap-4">
-                    <a
-                      href={project.github}
-                      className="flex items-center gap-1.5 text-sm text-[var(--ink-dim)] hover:text-[var(--accent)] transition-colors"
-                    >
-                      <Github size={16} /> Code
-                    </a>
-                    {project.status !== "archived" && hasLink && (
+                    {hasCode && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 text-sm text-[var(--ink-dim)] hover:text-[var(--accent)] transition-colors"
+                      >
+                        <Github size={16} /> Code
+                      </a>
+                    )}
+                    {showVisit && (
                       <a
                         href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="flex items-center gap-1.5 text-sm text-[var(--ink-dim)] hover:text-[var(--accent)] transition-colors"
                       >
                         <ExternalLink size={16} /> Visit
@@ -147,7 +157,7 @@ function Portfolio({ sectionRef }) {
                 </div>
               </div>
 
-              <div className="relative aspect-video md:aspect-auto md:max-h-[400px] overflow-hidden bg-[var(--inset)] border-t md:border-t-0 md:border-l border-[rgb(var(--tint)/0.10)]">
+              <div className={`relative ${project.imageFit === "contain" ? "aspect-[4/5]" : "aspect-video"} md:aspect-auto md:max-h-[400px] overflow-hidden bg-[var(--inset)] border-t md:border-t-0 md:border-l border-[rgb(var(--tint)/0.10)]`}>
                 {project.images?.length ? (
                   <ProjectGallery images={project.images} title={project.title} />
                 ) : project.image ? (
@@ -161,6 +171,8 @@ function Portfolio({ sectionRef }) {
                       <img
                         src={project.image}
                         alt={project.title}
+                        loading="lazy"
+                        decoding="async"
                         className="relative max-h-full w-auto rounded-2xl border border-[rgb(var(--tint)/0.20)] shadow-2xl transition-transform duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-1"
                       />
                     </div>
@@ -169,6 +181,8 @@ function Portfolio({ sectionRef }) {
                       <img
                         src={project.image}
                         alt={project.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b0d]/90 via-[#0a0b0d]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -182,9 +196,11 @@ function Portfolio({ sectionRef }) {
                     />
                   </div>
                 )}
-                {project.status !== "archived" && hasLink && (
+                {showVisit && (
                   <a
                     href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="absolute bottom-4 left-4 flex items-center gap-1.5 font-mono text-xs text-[#f5a623] opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
                   >
                     View project <ExternalLink size={14} />

@@ -36,7 +36,7 @@ function Skills({ sectionRef }) {
           className="mb-14"
         >
           <p className="font-mono text-sm text-[var(--accent)] mb-2">
-            02 — capabilities
+            03 — capabilities
           </p>
           <h2 className="font-display text-3xl md:text-4xl font-semibold">
             Skills & Stack

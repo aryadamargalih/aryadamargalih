@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { Download, Mail } from "lucide-react";
-import { stats } from "../data";
+import { stats, skills } from "../data";
 import AnimatedCounter from "./AnimatedCounter";
+
+const HERO_STACK = ["Laravel", "React", "Flutter"];
 
 function Hero({ sectionRef, typedText, scrollToSection }) {
   return (
@@ -11,7 +13,7 @@ function Hero({ sectionRef, typedText, scrollToSection }) {
       className="lg:min-h-screen flex items-start lg:items-center relative pt-28 lg:pt-24 pb-16"
     >
       <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
-        {/* Left: framed photo + intro */}
+        {/* Left: intro */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -23,7 +25,7 @@ function Hero({ sectionRef, typedText, scrollToSection }) {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]" />
             </span>
-            Available for work
+            Open to full-time roles
           </div>
           <h1 className="font-display text-5xl md:text-6xl font-semibold leading-[1.05] mb-6">
             Arya Damar
@@ -31,14 +33,31 @@ function Hero({ sectionRef, typedText, scrollToSection }) {
             Galih
           </h1>
 
-          <p className="text-[var(--ink-dim)] text-lg max-w-md mb-8">
-            Informatics student building web applications end to end — from
-            Laravel backends to React interfaces.
+          <p className="text-[var(--ink-dim)] text-lg max-w-md mb-6">
+            Informatics graduate building web and mobile applications end to
+            end — Laravel and React on the web, Flutter on mobile.
           </p>
+
+          <div className="flex flex-wrap gap-2 mb-8">
+            {HERO_STACK.map((name) => {
+              const skill = skills.find((s) => s.name === name);
+              const Icon = skill?.icon;
+              return (
+                <span
+                  key={name}
+                  className="glass-sm relative inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-mono text-xs"
+                >
+                  {Icon && <Icon size={14} style={{ color: skill.accent }} />}
+                  {name}
+                </span>
+              );
+            })}
+          </div>
 
           <div className="flex flex-wrap gap-4">
             <a
               href="./CV_Arya_Damar_Galih.pdf"
+              download
               className="glass-accent px-6 py-3 font-medium rounded-full items-center gap-2"
             >
               <Download size={18} />
@@ -54,7 +73,7 @@ function Hero({ sectionRef, typedText, scrollToSection }) {
           </div>
         </motion.div>
 
-        {/* Right: terminal panel — the single orchestrated motion moment */}
+        {/* Right: terminal panel */}
         <motion.div
           initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
