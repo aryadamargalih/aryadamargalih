@@ -159,7 +159,7 @@ function About({ sectionRef }) {
                     style={{ clipPath: CHAMFER(55) }}
                   >
                     <img
-                      src="./profile.webp"
+                      src="./profile.jpeg"
                       alt={t("about.photoAlt")}
                       width="720"
                       height="960"
