@@ -163,20 +163,6 @@ export const projects = [
     status: "live",
   },
   {
-    // TODO: confirm tech stack and describe what the app does / your role.
-    title: "ParentTrack",
-    description: {
-      en: "Mobile app built around the idea of “Membangun langkah, membangun tanggung jawab” — building steps, building responsibility.",
-      id: "Aplikasi mobile yang berangkat dari gagasan “Membangun langkah, membangun tanggung jawab”.",
-    },
-    tech: ["Android"],
-    image: "./parenttrack.webp",
-    imageFit: "contain",
-    link: "#",
-    github: "#",
-    status: "completed",
-  },
-  {
     title: "SmartVillage",
     description: {
       en: "Village profile site providing official information, public services, and digital transparency for Desa Sokop.",
