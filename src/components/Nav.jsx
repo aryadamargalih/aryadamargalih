@@ -1,6 +1,8 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import LanguageToggle from "./LanguageToggle";
+import { useLang } from "../i18n/LanguageContext";
 
 const PILL_SPRING = { type: "spring", stiffness: 380, damping: 32 };
 const NAV_ITEMS = ["home", "about", "skills", "portfolio", "experience", "contact"];
@@ -14,6 +16,7 @@ function Nav({
   theme,
   toggleTheme,
 }) {
+  const { t } = useLang();
   return (
     <nav className="fixed inset-x-0 top-3 z-40 px-4">
       <div
@@ -50,17 +53,18 @@ function Nav({
                       className="absolute inset-0 rounded-full bg-[rgb(var(--tint)/0.10)] shadow-[inset_0_1px_0_var(--glass-hl)]"
                     />
                   )}
-                  <span className="relative z-10">{item}</span>
+                  <span className="relative z-10">{t(`nav.${item}`)}</span>
                 </a>
               ))}
             </div>
 
             <div className="flex items-center gap-2">
+              <LanguageToggle />
               <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
               <button
                 className="md:hidden text-[var(--ink)]"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                aria-label="Toggle menu"
+                aria-label={t("nav.menu")}
               >
                 {isMenuOpen ? <X /> : <Menu />}
               </button>
@@ -95,7 +99,7 @@ function Nav({
                         className="absolute inset-0 rounded-full bg-[rgb(var(--tint)/0.10)]"
                       />
                     )}
-                    <span className="relative z-10">{item}</span>
+                    <span className="relative z-10">{t(`nav.${item}`)}</span>
                   </a>
                 ))}
               </div>

@@ -2,10 +2,12 @@ import { motion } from "framer-motion";
 import { Download, Mail } from "lucide-react";
 import { stats, skills } from "../data";
 import AnimatedCounter from "./AnimatedCounter";
+import { useLang } from "../i18n/LanguageContext";
 
 const HERO_STACK = ["Laravel", "React", "Flutter"];
 
 function Hero({ sectionRef, typedText, scrollToSection }) {
+  const { t, tr } = useLang();
   return (
     <section
       id="home"
@@ -25,7 +27,7 @@ function Hero({ sectionRef, typedText, scrollToSection }) {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]" />
             </span>
-            Open to full-time roles
+            {t("hero.badge")}
           </div>
           <h1 className="font-display text-5xl md:text-6xl font-semibold leading-[1.05] mb-6">
             Arya Damar
@@ -34,8 +36,7 @@ function Hero({ sectionRef, typedText, scrollToSection }) {
           </h1>
 
           <p className="text-[var(--ink-dim)] text-lg max-w-md mb-6">
-            Informatics graduate building web and mobile applications end to
-            end — Laravel and React on the web, Flutter on mobile.
+            {t("hero.desc")}
           </p>
 
           <div className="flex flex-wrap gap-2 mb-8">
@@ -61,14 +62,14 @@ function Hero({ sectionRef, typedText, scrollToSection }) {
               className="glass-accent px-6 py-3 font-medium rounded-full items-center gap-2"
             >
               <Download size={18} />
-              Download CV
+              {t("hero.cv")}
             </a>
             <button
               onClick={() => scrollToSection("contact")}
               className="glass glass-hover relative px-6 py-3 rounded-full flex items-center gap-2 hover:text-[var(--accent)]"
             >
               <Mail size={18} />
-              Contact Me
+              {t("hero.contact")}
             </button>
           </div>
         </motion.div>
@@ -103,7 +104,7 @@ function Hero({ sectionRef, typedText, scrollToSection }) {
             <div className="space-y-2">
               {stats.map((stat, i) => (
                 <div key={i} className="flex justify-between text-[var(--ink)]">
-                  <span className="text-[var(--ink-dim)]">{stat.label}:</span>
+                  <span className="text-[var(--ink-dim)]">{tr(stat.label)}:</span>
                   <span className="text-[var(--accent)]">
                     <AnimatedCounter value={stat.value} />
                   </span>

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Mail, MapPin, Github, Linkedin } from "lucide-react";
+import { useLang } from "../i18n/LanguageContext";
 
 function Contact({
   sectionRef,
@@ -8,6 +9,7 @@ function Contact({
   handleSubmit,
   isSubmitting,
 }) {
+  const { t } = useLang();
   return (
     <section id="contact" ref={sectionRef} className="py-24 relative z-10">
       <div className="max-w-6xl mx-auto px-6">
@@ -18,10 +20,10 @@ function Contact({
           className="mb-14"
         >
           <p className="font-mono text-sm text-[var(--accent)] mb-2">
-            06 — contact
+            {t("contact.eyebrow")}
           </p>
           <h2 className="font-display text-3xl md:text-4xl font-semibold">
-            Get In Touch
+            {t("contact.title")}
           </h2>
         </motion.div>
 
@@ -32,7 +34,7 @@ function Contact({
                 htmlFor="contact-name"
                 className="block font-mono text-xs text-[var(--ink-dim)] mb-2"
               >
-                name
+                {t("contact.name")}
               </label>
               <input
                 id="contact-name"
@@ -41,7 +43,7 @@ function Contact({
                 autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="Full name"
+                placeholder={t("contact.namePh")}
                 className="glass-input w-full placeholder:text-[var(--ink-dim)]"
                 required
                 disabled={isSubmitting}
@@ -52,7 +54,7 @@ function Contact({
                 htmlFor="contact-email"
                 className="block font-mono text-xs text-[var(--ink-dim)] mb-2"
               >
-                email
+                {t("contact.email")}
               </label>
               <input
                 id="contact-email"
@@ -61,7 +63,7 @@ function Contact({
                 autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="you@example.com"
+                placeholder={t("contact.emailPh")}
                 className="glass-input w-full placeholder:text-[var(--ink-dim)]"
                 required
                 disabled={isSubmitting}
@@ -72,14 +74,14 @@ function Contact({
                 htmlFor="contact-message"
                 className="block font-mono text-xs text-[var(--ink-dim)] mb-2"
               >
-                message
+                {t("contact.message")}
               </label>
               <textarea
                 id="contact-message"
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
-                placeholder="Your message here..."
+                placeholder={t("contact.messagePh")}
                 rows={5}
                 className="glass-input w-full resize-none placeholder:text-[var(--ink-dim)]"
                 required
@@ -102,7 +104,7 @@ function Contact({
               className="glass-accent justify-center px-6 py-3 font-medium rounded-full disabled:opacity-50"
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Sending..." : "Send Message"}
+              {isSubmitting ? t("contact.sending") : t("contact.send")}
             </button>
           </form>
 
@@ -110,7 +112,9 @@ function Contact({
             <div className="flex items-center gap-4 glass relative p-5 rounded-3xl">
               <Mail className="w-5 h-5 text-[var(--accent)]" />
               <div>
-                <p className="font-mono text-xs text-[var(--ink-dim)]">email</p>
+                <p className="font-mono text-xs text-[var(--ink-dim)]">
+                  {t("contact.email")}
+                </p>
                 <p className="text-sm">damararya344@gmail.com</p>
               </div>
             </div>
@@ -118,7 +122,7 @@ function Contact({
               <MapPin className="w-5 h-5 text-[var(--accent)]" />
               <div>
                 <p className="font-mono text-xs text-[var(--ink-dim)]">
-                  location
+                  {t("contact.location")}
                 </p>
                 <p className="text-sm">Medan, Indonesia</p>
               </div>
@@ -128,7 +132,7 @@ function Contact({
                 href="https://github.com/aryadamargalih/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub profile"
+                aria-label={t("contact.github")}
                 className="glass-sm glass-hover relative w-10 h-10 flex items-center justify-center rounded-full hover:text-[var(--accent)]"
               >
                 <Github className="w-5 h-5" />
@@ -137,7 +141,7 @@ function Contact({
                 href="https://www.linkedin.com/in/arya-damar-191229300/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
+                aria-label={t("contact.linkedin")}
                 className="glass-sm glass-hover relative w-10 h-10 flex items-center justify-center rounded-full hover:text-[var(--accent)]"
               >
                 <Linkedin className="w-5 h-5" />
@@ -146,7 +150,7 @@ function Contact({
                 href="https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=damararya344@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Send email"
+                aria-label={t("contact.mail")}
                 className="glass-sm glass-hover relative w-10 h-10 flex items-center justify-center rounded-full hover:text-[var(--accent)]"
               >
                 <Mail className="w-5 h-5" />

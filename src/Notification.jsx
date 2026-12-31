@@ -1,7 +1,9 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, XCircle, X } from "lucide-react";
+import { useLang } from "./i18n/LanguageContext";
 
 const Notification = ({ message, type, isVisible, onClose }) => {
+  const { t } = useLang();
   return (
     <AnimatePresence>
       {isVisible && (
@@ -26,7 +28,7 @@ const Notification = ({ message, type, isVisible, onClose }) => {
             <button
               onClick={onClose}
               className="p-1 hover:bg-[rgb(var(--tint)/0.10)] rounded-full transition-colors"
-              aria-label="Close notification"
+              aria-label={t("notif.close")}
             >
               <X className="w-4 h-4 text-[var(--ink-dim)]" />
             </button>

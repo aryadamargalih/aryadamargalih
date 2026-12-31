@@ -11,12 +11,14 @@ import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
 import Notification from "./Notification";
 import { useTheme } from "./theme/useTheme";
+import { useLang } from "./i18n/LanguageContext";
 
 function App() {
   const { theme, toggleTheme } = useTheme();
+  const { t, lang } = useLang();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const fullText = "Informatics Graduate | Web & Mobile Developer";
+  const fullText = t("hero.typed");
   const prefersReducedMotion =
     typeof window !== "undefined" &&
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -62,7 +64,7 @@ function App() {
         setFormData({ name: "", email: "", message: "", _gotcha: "" });
         setNotification({
           isVisible: true,
-          message: "Message sent successfully. I'll get back to you soon.",
+          message: t("contact.ok"),
           type: "success",
         });
       } else {
@@ -71,7 +73,7 @@ function App() {
     } catch (error) {
       setNotification({
         isVisible: true,
-        message: "Message failed to send. Please try again.",
+        message: t("contact.fail"),
         type: "error",
       });
     } finally {
@@ -154,6 +156,11 @@ function App() {
       sectionRefs[sectionId].current = document.getElementById(sectionId);
     });
   }, []);
+
+  // retype the terminal line when the language changes
+  useEffect(() => {
+    setTypedText(prefersReducedMotion ? fullText : "");
+  }, [lang]);
 
   // Typing effect for the terminal hero
   useEffect(() => {

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { skills } from "../data";
+import { useLang } from "../i18n/LanguageContext";
 
 function SkillChip({ skill }) {
   const Icon = skill.icon;
@@ -26,6 +27,7 @@ function SkillChip({ skill }) {
 }
 
 function Skills({ sectionRef }) {
+  const { t } = useLang();
   return (
     <section id="skills" ref={sectionRef} className="py-24 relative z-10">
       <div className="max-w-6xl mx-auto px-6">
@@ -36,10 +38,10 @@ function Skills({ sectionRef }) {
           className="mb-14"
         >
           <p className="font-mono text-sm text-[var(--accent)] mb-2">
-            03 — capabilities
+            {t("skills.eyebrow")}
           </p>
           <h2 className="font-display text-3xl md:text-4xl font-semibold">
-            Skills & Stack
+            {t("skills.title")}
           </h2>
         </motion.div>
       </div>

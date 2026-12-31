@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
 import { Briefcase, Clock, MapPin } from "lucide-react";
 import { experiences } from "../data";
+import { useLang } from "../i18n/LanguageContext";
 
 function Experience({ sectionRef }) {
+  const { t, tr } = useLang();
   return (
     <section id="experience" ref={sectionRef} className="py-24 relative z-10">
       <div className="max-w-6xl mx-auto px-6">
@@ -13,10 +15,10 @@ function Experience({ sectionRef }) {
           className="mb-14"
         >
           <p className="font-mono text-sm text-[var(--accent)] mb-2">
-            05 — experience
+            {t("exp.eyebrow")}
           </p>
           <h2 className="font-display text-3xl md:text-4xl font-semibold">
-            Work Experience
+            {t("exp.title")}
           </h2>
         </motion.div>
 
@@ -47,20 +49,20 @@ function Experience({ sectionRef }) {
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
                       <div>
                         <h3 className="font-display text-lg font-medium">
-                          {exp.role}
+                          {tr(exp.role)}
                         </h3>
                         <p className="flex items-center gap-1.5 text-[var(--ink-dim)] text-sm mt-0.5">
                           <MapPin size={13} className="shrink-0" />
-                          {exp.company}
+                          {tr(exp.company)}
                         </p>
                       </div>
                       <span className="inline-flex items-center gap-1.5 self-start font-mono text-xs px-2.5 py-1 rounded-full border border-[rgb(var(--tint)/0.15)] bg-[rgb(var(--tint)/0.05)] text-[var(--ink-dim)] whitespace-nowrap">
                         <Clock size={12} />
-                        {exp.duration}
+                        {tr(exp.duration)}
                       </span>
                     </div>
                     <p className="text-[var(--ink-dim)] text-sm leading-relaxed">
-                      {exp.description}
+                      {tr(exp.description)}
                     </p>
                   </div>
                 </motion.div>

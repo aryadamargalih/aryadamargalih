@@ -8,6 +8,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { projects } from "../data";
+import { useLang } from "../i18n/LanguageContext";
 
 const STATUS_STYLES = {
   live: "border-[var(--accent)]/50 bg-[var(--accent)]/15 text-[var(--accent)]",
@@ -16,6 +17,7 @@ const STATUS_STYLES = {
 };
 
 function ProjectGallery({ images, title }) {
+  const { t } = useLang();
   const scrollRef = useRef(null);
 
   const scroll = (dir) => {
@@ -49,20 +51,20 @@ function ProjectGallery({ images, title }) {
         <>
           <button
             onClick={() => scroll(-1)}
-            aria-label="Previous screenshot"
+            aria-label={t("projects.prev")}
             className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full glass-sm flex items-center justify-center hover:text-[var(--accent)]"
           >
             <ChevronLeft size={18} />
           </button>
           <button
             onClick={() => scroll(1)}
-            aria-label="Next screenshot"
+            aria-label={t("projects.next")}
             className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full glass-sm flex items-center justify-center hover:text-[var(--accent)]"
           >
             <ChevronRight size={18} />
           </button>
           <span className="absolute top-2 right-2 z-20 font-mono text-[10px] px-1.5 py-0.5 rounded-full glass-sm text-[var(--ink-dim)]">
-            {images.length} shots
+            {t("projects.shots", { n: images.length })}
           </span>
         </>
       )}
@@ -71,6 +73,7 @@ function ProjectGallery({ images, title }) {
 }
 
 function Portfolio({ sectionRef }) {
+  const { t, tr } = useLang();
   return (
     <section id="portfolio" ref={sectionRef} className="py-24 relative z-10">
       <div className="max-w-6xl mx-auto px-6">
@@ -81,10 +84,10 @@ function Portfolio({ sectionRef }) {
           className="mb-14"
         >
           <p className="font-mono text-sm text-[var(--accent)] mb-2">
-            04 — projects
+            {t("projects.eyebrow")}
           </p>
           <h2 className="font-display text-3xl md:text-4xl font-semibold">
-            Featured Work
+            {t("projects.title")}
           </h2>
         </motion.div>
 
@@ -110,14 +113,14 @@ function Portfolio({ sectionRef }) {
                         STATUS_STYLES["in progress"]
                       }`}
                     >
-                      {project.status}
+                      {t(`status.${project.status}`)}
                     </span>
                   </div>
                   <h3 className="font-display text-2xl font-medium mb-3">
                     {project.title}
                   </h3>
                   <p className="text-[var(--ink-dim)] text-sm mb-6">
-                    {project.description}
+                    {tr(project.description)}
                   </p>
                 </div>
 
@@ -140,7 +143,7 @@ function Portfolio({ sectionRef }) {
                         rel="noopener noreferrer"
                         className="flex items-center gap-1.5 text-sm text-[var(--ink-dim)] hover:text-[var(--accent)] transition-colors"
                       >
-                        <Github size={16} /> Code
+                        <Github size={16} /> {t("projects.code")}
                       </a>
                     )}
                     {showVisit && (
@@ -150,7 +153,7 @@ function Portfolio({ sectionRef }) {
                         rel="noopener noreferrer"
                         className="flex items-center gap-1.5 text-sm text-[var(--ink-dim)] hover:text-[var(--accent)] transition-colors"
                       >
-                        <ExternalLink size={16} /> Visit
+                        <ExternalLink size={16} /> {t("projects.visit")}
                       </a>
                     )}
                   </div>
@@ -203,7 +206,7 @@ function Portfolio({ sectionRef }) {
                     rel="noopener noreferrer"
                     className="absolute bottom-4 left-4 flex items-center gap-1.5 font-mono text-xs text-[#f5a623] opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
                   >
-                    View project <ExternalLink size={14} />
+                    {t("projects.view")} <ExternalLink size={14} />
                   </a>
                 )}
               </div>

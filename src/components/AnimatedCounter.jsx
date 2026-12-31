@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
+import { useLang } from "../i18n/LanguageContext";
 
 function AnimatedCounter({ value }) {
+  const { lang } = useLang();
   const match = value.match(/^(\d+(?:\.\d+)?)(.*)$/);
   const target = match ? parseFloat(match[1]) : 0;
   const decimals = match && match[1].includes(".") ? match[1].split(".")[1].length : 0;
@@ -30,7 +32,9 @@ function AnimatedCounter({ value }) {
 
   return (
     <span ref={ref}>
-      {decimals ? count.toFixed(decimals) : Math.floor(count)}
+      {decimals
+        ? count.toFixed(decimals).replace(".", lang === "id" ? "," : ".")
+        : Math.floor(count)}
       {suffix}
     </span>
   );

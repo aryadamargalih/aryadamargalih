@@ -9,6 +9,7 @@ import {
 } from "framer-motion";
 import { GraduationCap, Clock, RotateCw } from "lucide-react";
 import { education, profileCard } from "../data";
+import { useLang } from "../i18n/LanguageContext";
 
 // polygon with the top-right and bottom-left corners cut at 45°
 const CHAMFER = (c) =>
@@ -20,6 +21,7 @@ const CHAMFER_BACK = (c) =>
   `polygon(${c}px 0, 100% 0, 100% calc(100% - ${c}px), calc(100% - ${c}px) 100%, 0 100%, 0 ${c}px)`;
 
 function About({ sectionRef }) {
+  const { t, tr } = useLang();
   const [flipped, setFlipped] = useState(false);
   const reduce = useReducedMotion();
   const facts = profileCard.facts.filter((f) => f.value);
@@ -80,10 +82,10 @@ function About({ sectionRef }) {
           className="mb-14"
         >
           <p className="font-mono text-sm text-[var(--accent)] mb-2">
-            02 — about
+            {t("about.eyebrow")}
           </p>
           <h2 className="font-display text-3xl md:text-4xl font-semibold">
-            About Me
+            {t("about.title")}
           </h2>
         </motion.div>
 
@@ -114,11 +116,7 @@ function About({ sectionRef }) {
               onPointerMove={onMove}
               onPointerLeave={onLeave}
               aria-pressed={flipped}
-              aria-label={
-                flipped
-                  ? "Show photo side of the card"
-                  : "Flip the card to see more about me"
-              }
+              aria-label={flipped ? t("about.backAria") : t("about.flipAria")}
               className="relative block w-full aspect-[4/5] cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-4"
               style={{ perspective: 900 }}
             >
@@ -161,8 +159,8 @@ function About({ sectionRef }) {
                     style={{ clipPath: CHAMFER(55) }}
                   >
                     <img
-                      src="./profile.jpeg"
-                      alt="Portrait of Arya Damar Galih"
+                      src="./profile.webp"
+                      alt={t("about.photoAlt")}
                       width="720"
                       height="960"
                       loading="lazy"
@@ -211,10 +209,10 @@ function About({ sectionRef }) {
                       {facts.map((f) => (
                         <div key={f.label}>
                           <dt className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-dim)]">
-                            {f.label}
+                            {tr(f.label)}
                           </dt>
                           <dd className="text-[13px] leading-tight">
-                            {f.value}
+                            {tr(f.value)}
                           </dd>
                         </div>
                       ))}
@@ -242,10 +240,10 @@ function About({ sectionRef }) {
                 }}
               >
                 <p className="font-display text-sm font-semibold leading-tight">
-                  GPA 3.83
+                  {t("about.card1Title")}
                 </p>
                 <p className="font-mono text-[11px] text-[var(--ink-dim)] mt-0.5">
-                  Informatics Graduate
+                  {t("about.card1Sub")}
                 </p>
               </div>
 
@@ -259,14 +257,14 @@ function About({ sectionRef }) {
                   Laravel · React · Flutter
                 </p>
                 <p className="font-mono text-[11px] text-[var(--ink-dim)] mt-0.5">
-                  Web &amp; mobile
+                  {t("about.card2Sub")}
                 </p>
               </div>
             </motion.div>
 
             <p className="absolute -bottom-9 left-0 right-0 flex items-center justify-center gap-2 font-mono text-[11px] text-[var(--ink-dim)] pointer-events-none">
               <RotateCw size={12} className="text-[var(--accent)]" />
-              {flipped ? "tap to flip back" : "tap card to flip"}
+              {flipped ? t("about.flipBackHint") : t("about.flipHint")}
             </p>
           </motion.div>
 
@@ -277,22 +275,9 @@ function About({ sectionRef }) {
               viewport={{ once: true }}
               className="space-y-4 text-[var(--ink-dim)] leading-relaxed mb-10"
             >
-              <p>
-                I&apos;m a recent Informatics graduate from Universitas Abdurrab
-                (GPA 3.83) who builds web and mobile products end to end —
-                Laravel and React on the web, Flutter on mobile.
-              </p>
-              <p>
-                My main project is SmartMomss, a postpartum health platform that
-                grew from a promotional site into a full web app with an AI
-                layer, plus a companion mobile app. I also spent four months in
-                the IT division of the Riau High Prosecutor&apos;s Office,
-                working on servers, networking, and system documentation.
-              </p>
-              <p>
-                I&apos;m looking for a full-time role where I can keep shipping
-                real products and learn from an experienced team.
-              </p>
+              <p>{t("about.p1")}</p>
+              <p>{t("about.p2")}</p>
+              <p>{t("about.p3")}</p>
             </motion.div>
 
             <p className="font-mono text-xs text-[var(--ink-dim)] mb-4">
@@ -315,19 +300,19 @@ function About({ sectionRef }) {
                   <div className="flex-1">
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
                       <h3 className="font-display text-base font-medium">
-                        {item.degree}
+                        {tr(item.degree)}
                       </h3>
                       <span className="inline-flex items-center gap-1.5 self-start font-mono text-xs px-2.5 py-1 rounded-full border border-[rgb(var(--tint)/0.15)] bg-[rgb(var(--tint)/0.05)] text-[var(--ink-dim)] whitespace-nowrap">
                         <Clock size={12} />
-                        {item.duration}
+                        {tr(item.duration)}
                       </span>
                     </div>
                     <p className="text-sm text-[var(--ink-dim)] mt-1">
-                      {item.school}
+                      {tr(item.school)}
                       {item.detail && (
                         <span className="text-[var(--accent)]">
                           {" "}
-                          · {item.detail}
+                          · {tr(item.detail)}
                         </span>
                       )}
                     </p>
